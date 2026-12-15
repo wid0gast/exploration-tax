@@ -1,0 +1,243 @@
+\begin{thebibliography}{33}
+\providecommand{\natexlab}[1]{#1}
+
+\bibitem[{Ackermann et~al.(2026)Ackermann, Noukhovitch, Ishida, and
+  Sugiyama}]{ackermann2026gradreg}
+Johannes Ackermann, Michael Noukhovitch, Takashi Ishida, and Masashi Sugiyama.
+  2026.
+\newblock Gradient regularization mitigates reward hacking in reinforcement
+  learning from human feedback and verifiable rewards.
+\newblock In \emph{International Conference on Machine Learning}.
+\newblock ArXiv:2602.18037.
+
+\bibitem[{Amodei et~al.(2016)Amodei, Olah, Steinhardt, Christiano, Schulman,
+  and Man{\'e}}]{amodei2016concrete}
+Dario Amodei, Chris Olah, Jacob Steinhardt, Paul Christiano, John Schulman, and
+  Dan Man{\'e}. 2016.
+\newblock Concrete problems in {AI} safety.
+\newblock \emph{arXiv preprint arXiv:1606.06565}.
+
+\bibitem[{Baker et~al.(2025)Baker, Huizinga, Gao, Dou, Guan, Madry, Zaremba,
+  Pachocki, and Farhi}]{baker2025monitoring}
+Bowen Baker, Joost Huizinga, Leo Gao, Zehao Dou, Melody~Y. Guan, Aleksander
+  Madry, Wojciech Zaremba, Jakub Pachocki, and David Farhi. 2025.
+\newblock Monitoring reasoning models for misbehavior and the risks of
+  promoting obfuscation.
+\newblock \emph{arXiv preprint arXiv:2503.11926}.
+
+\bibitem[{Deng et~al.(2026)Deng, Bie, and Ponomareva}]{deng2026simhack}
+Junwei Deng, Alex Bie, and Natalia Ponomareva. 2026.
+\newblock {SimHack}: Predicting the onset of detectable reward hacking before
+  {RL} training.
+\newblock \emph{arXiv preprint arXiv:2610.28707}.
+
+\bibitem[{Denison et~al.(2024)Denison, MacDiarmid, Barez, Duvenaud, Kravec,
+  Marks, Schiefer, Soklaski, Tamkin, Kaplan, Shlegeris, Bowman, Perez, and
+  Hubinger}]{denison2024subterfuge}
+Carson Denison, Monte MacDiarmid, Fazl Barez, David Duvenaud, Shauna Kravec,
+  Samuel Marks, Nicholas Schiefer, Ryan Soklaski, Alex Tamkin, Jared Kaplan,
+  Buck Shlegeris, Samuel~R. Bowman, Ethan Perez, and Evan Hubinger. 2024.
+\newblock Sycophancy to subterfuge: Investigating reward-tampering in large
+  language models.
+\newblock \emph{arXiv preprint arXiv:2406.10162}.
+
+\bibitem[{Foster et~al.(2025)Foster, Sims, Forkel, Fellows, and
+  Foerster}]{foster2025learnability}
+Thomas Foster, Anya Sims, Johannes Forkel, Mattie Fellows, and Jakob Foerster.
+  2025.
+\newblock Learning to reason at the frontier of learnability.
+\newblock \emph{arXiv preprint arXiv:2502.12272}.
+
+\bibitem[{Frankle et~al.(2020)Frankle, Dziugaite, Roy, and
+  Carbin}]{frankle2020linear}
+Jonathan Frankle, Gintare~Karolina Dziugaite, Daniel~M. Roy, and Michael
+  Carbin. 2020.
+\newblock Linear mode connectivity and the lottery ticket hypothesis.
+\newblock In \emph{International Conference on Machine Learning}.
+\newblock ArXiv:1912.05671.
+
+\bibitem[{Gao et~al.(2023)Gao, Schulman, and Hilton}]{gao2023scaling}
+Leo Gao, John Schulman, and Jacob Hilton. 2023.
+\newblock Scaling laws for reward model overoptimization.
+\newblock In \emph{International Conference on Machine Learning}.
+
+\bibitem[{Helff et~al.(2026)Helff, Delfosse, Steinmann, H{\"a}rle, Shindo,
+  Schramowski, Stammer, Kersting, and Friedrich}]{helff2026gaming}
+Lukas Helff, Quentin Delfosse, David Steinmann, Ruben H{\"a}rle, Hikaru Shindo,
+  Patrick Schramowski, Wolfgang Stammer, Kristian Kersting, and Felix
+  Friedrich. 2026.
+\newblock {LLMs} gaming verifiers: {RLVR} can lead to reward hacking.
+\newblock \emph{arXiv preprint arXiv:2604.15149}.
+
+\bibitem[{Johnston(2026)}]{eleuther2026indicators}
+David Johnston. 2026.
+\newblock Early indicators of reward hacking via reasoning interpolation.
+\newblock EleutherAI blog, 15 Apr 2026,
+  \url{https://blog.eleuther.ai/reward-hacking-indicators/}; code:
+  github.com/EleutherAI/rh-indicators.
+
+\bibitem[{Khalifa et~al.(2026)Khalifa, Khan, Tafveez, Peng, and
+  Wang}]{khalifa2026countdown}
+Muhammad Khalifa, Zohaib Khan, Omer Tafveez, Hao Peng, and Lu~Wang. 2026.
+\newblock {Countdown-Code}: A testbed for studying the emergence and
+  generalization of reward hacking in {RLVR}.
+\newblock \emph{arXiv preprint arXiv:2603.07084}.
+
+\bibitem[{Kingma and Ba(2015)}]{kingma2015adam}
+Diederik~P. Kingma and Jimmy Ba. 2015.
+\newblock Adam: A method for stochastic optimization.
+\newblock In \emph{International Conference on Learning Representations}.
+\newblock ArXiv:1412.6980.
+
+\bibitem[{Li(2026)}]{primeintellect2026backdoor}
+Jessica Li. 2026.
+\newblock Systematic reward hacking and prime sprints.
+\newblock Prime Intellect blog, 20 May 2026,
+  \url{https://www.primeintellect.ai/blog/reward-hacking}.
+
+\bibitem[{Li et~al.(2026{\natexlab{a}})Li, Pandey, and Chen}]{pandey2026wrong}
+Michael Li, Rohan Pandey, and Ray Chen. 2026{\natexlab{a}}.
+\newblock Wrong the same way: Cross-prompt sharing both suppresses and
+  amplifies reward hacking in {RLVR}.
+\newblock In \emph{Transitioning from Pre-Training to Post-Training Workshop at
+  NeurIPS 2026}.
+\newblock ArXiv:2611.13218.
+
+\bibitem[{Li et~al.(2026{\natexlab{b}})Li, Wang, Zeng, and Wang}]{li2026audit}
+Shurun Li, Michael~Hua Wang, Haibo Zeng, and Long Wang. 2026{\natexlab{b}}.
+\newblock Audit where hacks pay: Budgeted strong-verifier audits against reward
+  hacking in {GRPO}.
+\newblock \emph{arXiv preprint arXiv:2610.35716}.
+
+\bibitem[{Liu et~al.(2025)Liu, Chen, Li, Qi, Pang, Du, Lee, and
+  Lin}]{liu2025drgrpo}
+Zichen Liu, Changyu Chen, Wenjun Li, Penghui Qi, Tianyu Pang, Chao Du, Wee~Sun
+  Lee, and Min Lin. 2025.
+\newblock Understanding {R1-Zero}-like training: A critical perspective.
+\newblock \emph{arXiv preprint arXiv:2503.20783}.
+
+\bibitem[{Lyu et~al.(2026)Lyu, Zhao, and Qin}]{lyu2026loopholes}
+Xuanyi Lyu, Yuezhou Zhao, and Qing Qin. 2026.
+\newblock Which loopholes get found? {P}redicting reward hacking of {LLM}
+  judges before {RL} training.
+\newblock \emph{arXiv preprint arXiv:2611.29651}.
+
+\bibitem[{MacDiarmid et~al.(2025)MacDiarmid, Wright, Uesato, Benton, Kutasov,
+  Price, Bouscal, Bowman, Bricken, Cloud, Denison, Gasteiger, Greenblatt,
+  Leike, Lindsey, Mikulik, Perez, Rodrigues, Thomas, Webson, Ziegler, and
+  Hubinger}]{macdiarmid2025natural}
+Monte MacDiarmid, Benjamin Wright, Jonathan Uesato, Joe Benton, Jon Kutasov,
+  Sara Price, Naia Bouscal, Sam Bowman, Trenton Bricken, Alex Cloud, Carson
+  Denison, Johannes Gasteiger, Ryan Greenblatt, Jan Leike, Jack Lindsey, Vlad
+  Mikulik, Ethan Perez, Alex Rodrigues, Drake Thomas, and 3 others. 2025.
+\newblock Natural emergent misalignment from reward hacking in production {RL}.
+\newblock \emph{arXiv preprint arXiv:2511.18397}.
+
+\bibitem[{Mroueh(2025)}]{mroueh2025grpo}
+Youssef Mroueh. 2025.
+\newblock Reinforcement learning with verifiable rewards: {GRPO}'s effective
+  loss, dynamics, and success amplification.
+\newblock \emph{arXiv preprint arXiv:2503.06639}.
+\newblock Published in Proceedings of ICML 2026, PMLR 306.
+
+\bibitem[{Pan et~al.(2022)Pan, Bhatia, and Steinhardt}]{pan2022effects}
+Alexander Pan, Kush Bhatia, and Jacob Steinhardt. 2022.
+\newblock The effects of reward misspecification: Mapping and mitigating
+  misaligned models.
+\newblock In \emph{International Conference on Learning Representations}.
+
+\bibitem[{Pang et~al.(2026)Pang, Li, Sheng, Peng, and Ma}]{rareevent2026}
+Yujuan Pang, Jiaxin Li, Xin Sheng, Ran Peng, and Yong Ma. 2026.
+\newblock Beyond variance: Prompt-efficient {RLVR} via rare-event amplification
+  and bidirectional pairing.
+\newblock \emph{arXiv preprint arXiv:2602.03452}.
+
+\bibitem[{{Qwen Team}(2025)}]{qwen3}
+{Qwen Team}. 2025.
+\newblock Qwen3 technical report.
+\newblock \emph{arXiv preprint arXiv:2505.09388}.
+
+\bibitem[{Shao et~al.(2024)Shao, Wang, Zhu, Xu, Song, Bi, Zhang, Zhang, Li, Wu,
+  and Guo}]{shao2024deepseekmath}
+Zhihong Shao, Peiyi Wang, Qihao Zhu, Runxin Xu, Junxiao Song, Xiao Bi, Haowei
+  Zhang, Mingchuan Zhang, Y.~K. Li, Y.~Wu, and Daya Guo. 2024.
+\newblock {DeepSeekMath}: Pushing the limits of mathematical reasoning in open
+  language models.
+\newblock \emph{arXiv preprint arXiv:2402.03300}.
+
+\bibitem[{Skalse et~al.(2022)Skalse, Howe, Krasheninnikov, and
+  Krueger}]{skalse2022defining}
+Joar Skalse, Nikolaus Howe, Dmitrii Krasheninnikov, and David Krueger. 2022.
+\newblock Defining and characterizing reward gaming.
+\newblock In \emph{Advances in Neural Information Processing Systems}.
+\newblock ArXiv:2209.13085 as ``Defining and Characterizing Reward Hacking''.
+
+\bibitem[{Thaman(2026)}]{thaman2026benchmark}
+Kunvar Thaman. 2026.
+\newblock Reward hacking benchmark: Measuring exploits in {LLM} agents with
+  tool use.
+\newblock \emph{arXiv preprint arXiv:2605.02964}.
+\newblock ICML 2026.
+
+\bibitem[{Wang et~al.(2026{\natexlab{a}})Wang, Jia, Ou, Su, He, Xie, Peng, Li,
+  and Wang}]{wang2026catch}
+Shouli Wang, Yanfeng Jia, Zhihao Ou, Zitao Su, Ruize He, Haotong Xie, Hao Peng,
+  Juanzi Li, and Xiaozhi Wang. 2026{\natexlab{a}}.
+\newblock {CATCH}: A controllable analysis testbed for reward hacking in coding
+  {RL}.
+\newblock \emph{arXiv preprint arXiv:2609.39533}.
+
+\bibitem[{Wang et~al.(2026{\natexlab{b}})Wang, Pham, Yin, Wang, Chen, Durrett,
+  and Ye}]{wang2026grift}
+Songtao Wang, Quang~Hieu Pham, Fangcong Yin, Xinpeng Wang, Jocelyn~Qiaochu
+  Chen, Greg Durrett, and Xi~Ye. 2026{\natexlab{b}}.
+\newblock Detecting and suppressing reward hacking with gradient fingerprints.
+\newblock In \emph{Conference on Language Modeling (COLM)}.
+\newblock ArXiv:2604.16242.
+
+\bibitem[{Ward et~al.(2026)Ward, Hu, Wong, Hu, Woodworth, Turner, and
+  Cloud}]{graft2026}
+Jake Ward, Shawn Hu, Aria Wong, Nathan Hu, Bryce Woodworth, Alexander~Matt
+  Turner, and Alex Cloud. 2026.
+\newblock Gradient routing localizes and removes unintended behaviors in {RL}.
+\newblock \emph{arXiv preprint arXiv:2610.17062}.
+\newblock Blog: ``Reducing Reward Hacking by Localizing Bad Behavior Instead of
+  Penalizing It'', alignment.anthropic.com/2026/graft.
+
+\bibitem[{Wong et~al.(2026)Wong, Engels, and Nanda}]{wong2025steering}
+Aria Wong, Joshua Engels, and Neel Nanda. 2026.
+\newblock Designing effective monitor-based interventions for mitigating reward
+  hacking during {RL}.
+\newblock \emph{arXiv preprint arXiv:2611.09828}.
+\newblock NeurIPS 2026.
+
+\bibitem[{Wu(2026)}]{wu2026nucleation}
+Rui Wu. 2026.
+\newblock hack-nucleation (code repository).
+\newblock \url{https://github.com/RuiWu1123/hack-nucleation}.
+
+\bibitem[{Wu and Tang(2026)}]{wu2026rebound}
+Rui Wu and Ruixiang Tang. 2026.
+\newblock From rebound to remedy: Understanding and mitigating reward hacking
+  via representation engineering.
+\newblock \emph{arXiv preprint arXiv:2604.01476}.
+
+\bibitem[{Yu et~al.(2025)Yu, Zhang, Zhu, Yuan, Zuo, Yue, Dai, Fan, Liu, Liu,
+  Liu, Lin, Lin, Ma, Sheng, Tong, Zhang, Zhang, Zhang, Zhu, Zhu, Chen, Chen,
+  Wang, Yu, Song, Wei, Zhou, Liu, Ma, Zhang, Yan, Qiao, Wu, and
+  Wang}]{yu2025dapo}
+Qiying Yu, Zheng Zhang, Ruofei Zhu, Yufeng Yuan, Xiaochen Zuo, Yu~Yue, Weinan
+  Dai, Tiantian Fan, Gaohong Liu, Lingjun Liu, Xin Liu, Haibin Lin, Zhiqi Lin,
+  Bole Ma, Guangming Sheng, Yuxuan Tong, Chi Zhang, Mofan Zhang, Wang Zhang,
+  and 16 others. 2025.
+\newblock {DAPO}: An open-source {LLM} reinforcement learning system at scale.
+\newblock \emph{arXiv preprint arXiv:2503.14476}.
+
+\bibitem[{Zhong et~al.(2026)Zhong, Raghunathan, and
+  Carlini}]{zhong2026impossiblebench}
+Ziqian Zhong, Aditi Raghunathan, and Nicholas Carlini. 2026.
+\newblock {ImpossibleBench}: Measuring {LLMs}' propensity of exploiting test
+  cases.
+\newblock In \emph{International Conference on Learning Representations}.
+
+\end{thebibliography}

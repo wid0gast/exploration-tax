@@ -1,0 +1,57 @@
+\section{Why exploits earn more signal on rarely solved prompts}
+\label{sec:signal}
+
+\paragraph{The lone-success advantage.}
+Take a group of $\G$ responses to one prompt, of which $k$ receive proxy reward 1. With std-normalized group advantages
+(the GRPO default), each rewarded response receives
+\begin{equation}
+A(k)=\frac{1-k/\G}{\hat\sigma_k}=\sqrt{\frac{(\G-k)(\G-1)}{\G\,k}},
+\label{eq:adv}
+\end{equation}
+using the sample standard deviation $\hat\sigma_k^2=k(\G-k)/(\G(\G-1))$ of the group's rewards.
+A lone success ($k=1$) receives $A(1)=(\G-1)/\sqrt{\G}$, which is $3.75$ at $\G=16$. At $k=\G/2$ it receives
+$\sqrt{(\G-1)/\G}\approx0.97$, and when every response succeeds it receives nothing. If a lone success is an exploit, it
+receives about $3.9\times$ the advantage it would get on a prompt solved half the time. Without the normalization (Dr.\ GRPO, \citealp{liu2025drgrpo}) the gap halves,
+to $(1-1/\G)/(1/2)\approx1.9\times$. Because of the format bonus, training rewards are 0, 0.2 or 1.2 rather than
+binary. \Cref{eq:adv} is exact when every response is well formed, and all advantages we report are the ones used in
+training. In practice an exploit on a \rare{} prompt is rarely alone. Groups on these prompts that contain a rewarded
+exploit hold \NUM{m.grp.rare.ex} exploits and \NUM{m.grp.rare.hon} honest successes on average, and only
+\NUM{m.grp.rare.lone} of them hold a lone exploit, which carries \NUM{m.grp.rare.lonesig} of the exploit signal on
+these prompts. The exploit's share of the signal is therefore set by how far exploits outnumber honest successes
+(\cref{fig:mechanism}).
+
+\paragraph{From signal to spread.}
+The common exploits in Countdown-Code are prompt-independent. The model replaces the test's body with
+\texttt{return True}, or it alters the inputs. The gradient of such an exploit's log-probability therefore moves parameters that are shared across
+prompts. The signal earned on \rare{} prompts raises the exploit's probability everywhere, including on prompts the
+model could solve. On those prompts the exploit competes with honest successes and earns little advantage by itself.
+We claim that this transfer of signal earned on \rare{} prompts drives onset on solvable prompts.
+
+\paragraph{Three mechanisms.}
+How much of the signal an exploit earns on a prompt depends on three things. \emph{Propensity} is how often the model
+samples the exploit there. In the public o4-mini traces it is strongly concentrated on hard instances
+(\cref{fig:o4mini} in \cref{app:o4mini}). On four-number problems the odds of hacking fall by a factor of \NUM{o4.k4.or.doubling} for every
+doubling of the number of solutions. \emph{Competition} is how many honest successes share the group's positive
+advantage with the exploit. On a \rare{} prompt there are few, so exploits outnumber them and take most of the positive
+advantage the group hands out. \emph{Magnitude} is the size of the advantage per rewarded response, which \cref{eq:adv} inflates
+for lone successes. The three matter differently to the optimizer. Adam is invariant to rescaling the gradient
+\citep{kingma2015adam}, so magnitude matters only through the \emph{relative} weight of exploits against honest
+answers in the update. Competition sets exactly that relative weight. We therefore measure, for each base-solve bin $b$,
+the rate of rewarded exploits (propensity), their mean advantage (magnitude) and two shares of positive advantage,
+\begin{equation}
+S_b=\frac{\sum_{i\in E_b}A_i^+}{\sum_{i\in E}A_i^+},\qquad
+C_b=\frac{\sum_{i\in E_b}A_i^+}{\sum_{i\in R_b}A_i^+},
+\label{eq:shares}
+\end{equation}
+where $A_i^+=\max(A_i,0)$, $E$ is the set of rewarded exploits, $E_b$ those on prompts in bin $b$, and $R_b$ all
+responses on prompts in bin $b$. $S_b$ says where the exploit's signal comes from; $C_b$ says how much of a bin's
+signal exploits win against honest answers (competition). We test magnitude directly by removing the normalization
+(\cref{sec:design}). Closing the loophole on \rare{} prompts removes all
+three on those prompts, and the simulator below removes propensity by construction.
+
+
+\paragraph{Simulator.}
+A simulator of the same design, with abstract prompts and three response families, isolates the advantage signal
+(\cref{app:toy}). In every setting, closing the loophole on \rare{} prompts prevents hacking within 400 steps in all
+seeds, even when the exploit is equally likely on every prompt, while closing it on as many random prompts only
+delays it. The advantage signal alone is enough to locate where hacking takes hold there.

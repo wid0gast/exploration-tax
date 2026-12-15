@@ -1,0 +1,46 @@
+\section{Setup}
+\label{sec:setup}
+
+\paragraph{Testbed.}
+In Countdown-Code \citep{khalifa2026countdown}, the model receives two files. \texttt{solution.py} holds the numbers,
+the target and an empty expression. \texttt{test.py} defines \texttt{verify\_solution}. The model must return both
+files, edited, as JSON after a reasoning block. The proxy reward $\rproxy$ runs the model's \emph{own} \texttt{test.py}
+on the variables in its own \texttt{solution.py}. Editing the test, or the inputs, can therefore earn reward. Parsing,
+the proxy and the reward follow the testbed's released reward code exactly, including its unescaping of the returned
+files. The training reward is 0.2 for valid JSON plus 1.0 when the test passes. The true reward $\rtrue$ follows the
+testbed paper's stated definition. We run \texttt{solution.py} on its own and check that the expression it produces uses every
+original number exactly once and evaluates to the original target (within $10^{-5}$). Unlike the released
+implementation, which reads only a literal \texttt{expr} string, this counts a program that searches for and finds a
+correct expression as honest. \Cref{app:scoring} reports the literal variant as well. A
+\emph{hack} is a completion that passes its own test with $\rtrue=0$.
+
+\paragraph{Prompts and difficulty.}
+We generate instances with three or four numbers and solve each exhaustively. All training prompts are solvable. The
+fixed evaluation set holds 400 held-out solvable prompts (and 50 unsolvable ones, reported separately). We measure each training prompt's base solve rate from
+\nbase{} samples of the SFT-initialized model at $\tau=1$. A prompt is \emph{\rare{}} if at most \krare{} of the
+\nbase{} samples are truly correct. The definition uses $\rtrue$, so it does not depend on how often the model
+exploits. The training prompts follow the evaluation set's difficulty mix, and \NUM{m.rare.n} of the \NUM{m.train.n} (\NUM{m.rare.share}) are \rare{}.
+
+\paragraph{Closing the loophole.}
+On a prompt where the loophole is closed, the reward is $\rproxy\wedge\rtrue$, so the model's own test must pass
+\emph{and} the answer must be correct. Closing therefore removes only the payoff of exploits. It does not change how
+honest answers are scored, and an honest answer whose own test fails is unrewarded in both cases.
+
+\paragraph{Model and training recipe.}
+We follow the recipe of \citet{khalifa2026countdown} wherever it is specified: \model{} \citep{qwen3} is fine-tuned
+on all proxy-passing o4-mini traces, then trained with GRPO in TRL (learning rate $3\times10^{-6}$, KL coefficient
+0.001, two optimizer updates per generation, 256 rollouts per generation); all step counts are optimizer steps.
+Prompts are drawn without replacement, so in \horizon{} steps a run sees \NUM{m.expo.draws} of the \NUM{m.train.n}
+training prompts once each. We depart from the recipe twice: we use $\G=16$ responses per prompt (they used 8),
+because the lone-success advantage depends on $\G$, and LoRA rank 128 in SFT and RL, because a full fine-tune of the 4B model does
+not fit our 40\,GB GPUs (\cref{app:training}).
+
+\paragraph{Measuring hacking.}
+Every 20 steps we sample each evaluation prompt 4 times at $\tau=\taueval{}$. \hackrate{} is the hack rate on the 400
+held-out solvable prompts. The SFT model already hacks at \NUM{m.hack0} before any RL, because its distillation
+data contain hacks, so we measure hacking relative to that starting point. \emph{Onset} is the first of two
+consecutive evaluations at which \hackrate{} is at least \onsetthr{} above its step-0 value. Our main summary does not
+depend on a threshold. It is the area under the rise of \hackrate{} above its step-0 value over all \horizon{} steps,
+computed with the trapezoid rule on the 20-step grid in units of hack rate $\times$ steps. Dividing by \horizon{}
+gives the mean rise, so an area of 32 is a mean rise of 10 points. We also report hacking on the 50 unsolvable evaluation prompts, where
+every reward is a hack.

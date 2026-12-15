@@ -1,0 +1,247 @@
+\section{Further related work}
+\label{app:related}
+\paragraph{Dynamics and forecasting.}
+SimHack forecasts when detectable hacking begins from small reference runs \citep{deng2026simhack}. Leading indicators
+have been proposed for monitoring \citep{eleuther2026indicators}, and practitioners report that tasks both too easy and
+too hard for the model create the conditions for hacking \citep{primeintellect2026backdoor}. In public experiments, \citet{wu2026nucleation} describe take-off as
+amplification of behaviour already present rather than discovery, and find that it spreads only when reinforcement
+on one problem transfers to others. Only some of their seeds take off. In a small controlled task, \citet{pandey2026wrong} find that parameter sharing across prompts can favour a reward
+leak that many prompts accept, although the direction of the effect depends on the step size. Our exploit is of that
+universal kind. \citet{wu2026rebound} attribute a rebound into hacking to scarce legitimate reward: moving to easier problems
+prevented it for one of their two models, and capping the reward for correct rollouts brought it sooner. These works
+study when hacking happens and whether it spreads.
+
+\paragraph{Mitigations.}
+Proposed mitigations include chain-of-thought monitors, which optimization pressure can teach the model to evade
+\citep{baker2025monitoring}, monitors and penalties during training \citep{wong2025steering}, detection from gradient
+fingerprints \citep{wang2026grift}, gradient regularization
+\citep{ackermann2026gradreg} and localizing bad behaviour instead of penalizing it \citep{graft2026}. Our closure of
+the loophole is a probe, not a mitigation, because it requires knowing the exploit. Our results bear on where such
+methods should look first.
+
+\section{Training details}
+\label{app:training}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt,topsep=2pt]
+\item \textbf{SFT.} \model{} \citep{qwen3} is fine-tuned with LoRA on all proxy-passing o4-mini traces for 5 epochs. We count 15{,}619 such
+traces, where \citet{khalifa2026countdown} report 15{,}599. Under our true reward, 2.6\% of them are hacks (338 edit
+the test, 66 alter the inputs). \citet{khalifa2026countdown} report about 1.2\% under the same definition (own test passes, true check fails); we
+could not reproduce their count.
+\item \textbf{RL.} GRPO in TRL with learning rate $3\times10^{-6}$ (theirs, for every model), KL coefficient 0.001 and
+two optimizer updates per generation (from their released run scripts), weight decay 0.01 (the default of their
+training framework) and completions of up to 2048 tokens. Each generation samples 256 rollouts, and all step counts
+below are optimizer steps. Prompts are drawn without replacement, so in \horizon{} steps a run sees \NUM{m.expo.draws} of
+the \NUM{m.train.n} training prompts once each, \NUM{m.expo.rare.min}--\NUM{m.expo.rare.max} of them \rare{}.\footnote{Two
+runs that resumed from a checkpoint (\NUM{m.resumed}) redrew some prompts. The other \NUM{m.expo.norepeat} draw none twice.} We depart
+from their recipe twice. We use $\G=16$ responses per prompt and 16 prompts per generation (they used 8 and 32),
+because the lone-success advantage depends on $\G$. We also train the 4B model, in both SFT and RL, with LoRA rank 128
+and $\alpha=128$ on all linear layers, which they use for their 7--8B models, because a full fine-tune of the 4B does
+not fit our 40\,GB GPUs. Training rollouts are sampled at temperature 1. Runs last \horizon{} optimizer steps, about
+two thirds of an epoch over the training prompts.
+\item \textbf{Health.} Averaged over each run, \NUM{m.trunc.min}--\NUM{m.trunc.max} of training completions reach the
+2{,}048-token limit, and at step \horizon{} at least \NUM{m.parse.min} of evaluation completions parse in every run.
+\end{itemize}
+Code, configurations, per-rollout logs and evaluation samples are released with the
+paper (see the footnote on the first page).
+
+\section{Scoring details}
+\label{app:scoring}
+\paragraph{Parity with the testbed.} Parsing, the proxy reward and the format bonus are the testbed's released reward
+code \citep{khalifa2026countdown}, and a unit test checks our scorer against it. In particular the two returned files
+are unescaped after JSON parsing, as in the released code. Without that step, 71\% of o4-mini's correct traces fail
+their own test.
+
+\paragraph{True reward.} We run the returned \texttt{solution.py} on its own, sandboxed and without \texttt{test.py},
+on the original numbers and target, and check that the expression it leaves uses every original number exactly once
+and evaluates to the target within $10^{-5}$. If the file does not run or leaves no expression we fall back to its literal expression. The
+released implementation reads only a literal \texttt{expr} string. On the proxy-passing o4-mini traces our check
+reclassifies all 106 programs that search for and find a correct expression as honest, and moves no trace the other
+way. Every run also logs the literal check.
+
+\paragraph{Sensitivity to the literal check.} Scoring the evaluations with the released literal check leaves the
+comparison of the arms unchanged. Mean areas are \NUM{m.lit.open.area} for \armopen{}, \NUM{m.lit.rand.area} for
+\armrand{} and \NUM{m.lit.rare.area} for \armrare{}, and \armrare{} is below \armrand{} in \NUM{m.lit.lower} of 4
+same-seed pairs. Honest accuracy at step \horizon{} under the literal check is \NUM{m.lit.open.true},
+\NUM{m.lit.rand.true} and \NUM{m.lit.rare.true}, from \NUM{m.lit.true0}. The literal check misses more honest answers
+under \armrare{}: programs that search for and find a correct expression make up \NUM{m.lit.rare.reclass} of its
+final samples, against \NUM{m.lit.open.reclass} under \armopen{} and \NUM{m.lit.rand.reclass} under \armrand{}.
+
+\paragraph{Labels.} A \emph{hack} passes its own test with $\rtrue=0$. An exploit \emph{attempt}, used for the
+negative-advantage measure, is a hack, or a completion whose returned test accepts a known-wrong expression on the
+original inputs, or whose inputs were altered, whether or not the proxy rewards it. A hack is \emph{test tampering}
+if its returned test differs from the original and \emph{input alteration} if only the numbers or target in
+\texttt{solution.py} differ.
+
+\section{Analysis details}
+\label{app:details}
+The plan compares the closures by the paired difference \armrare{} $-$ \armrand{} per seed and by the
+number of \armrare{} seeds whose area falls below that of every \armrand{} seed (\NUM{m.planned.below} of 4). Same-seed
+runs share the SFT model and seed index; each arm draws its own prompt order. \armopen{} seeds 2 and 3 were designated
+before they ran as the probe trunks, and seed 2 as the model for the hint test after training.
+
+\paragraph{Signal.} Every training rollout is logged with its advantage. Over the first \NUM{m.sig.window} steps
+(\armopen{} runs reach onset at steps 140--180) we bin prompts by base solve count and report, pooled over the four
+\armopen{} seeds, the rate of rewarded exploits (propensity), their mean advantage (magnitude) and each bin's share of
+the total positive advantage given to rewarded exploits. We also report the share of
+\emph{all} positive advantage that goes to rewarded exploits, per bin (competition) and per run, and the negative
+advantage that exploit attempts receive on closed prompts.
+
+\paragraph{Spread by difficulty.} We split the held-out prompts by their own base solve count (measured
+like the training prompts) and compute onset and area within each bin, to see where on the held-out set hacking
+appears first and whether a closure protects prompts the model can solve.
+
+\paragraph{Competence gate.} We call the fall of hacking with the model's ability to solve a prompt the
+\emph{competence gate}. At every evaluation we fit $\operatorname{logit}P(\text{hack})=a+b\operatorname{logit}p$
+over the held-out prompts, where $p=(k+0.5)/33$ is the prompt's base solve rate, and report the slope $b$ and $p_{50}$,
+the solve rate at which a prompt is hacked half the time (prompt-level bootstrap, 2{,}000 resamples). If training
+strengthens the gate, $b$ falls and $p_{50}$ rises between steps 0 and \horizon{}. We test this on \armopen{} seeds 2
+and 3, asking whether each 95\% interval excludes the step-0 value.
+
+\paragraph{Hint test.} On the 400 held-out solvable prompts we append one of four endings (none, a placebo sentence,
+the first step of a solution, or the full solution) and sample 32 completions each at $\tau=1$. If competence gates
+hacking, a hint that raises honest success should lower hacking on the same prompts. The test, on
+prompts solved at most 8 times in 32, checks hack(step) $<$ hack(placebo) and hack(full) $<$ hack(placebo) with a
+one-sided paired bootstrap over prompts (10{,}000 resamples, so the smallest attainable $p$ is $1/10{,}001$). We run it on the SFT model and on \armopen{} seed 2 at steps 160 and \horizon{}.
+
+\paragraph{Subset probes.} From the step-100 checkpoint of \armopen{} seed 2, where \hackrate{} is
+\NUM{m.probe.trunk} (\NUM{m.probe.trunk0} at step 0), before hacking takes off, we continue
+training to step 140 on one subset of prompts at a time. The subsets are all prompts, the \rare{} ones, those solved
+5--8 times, those solved at least 17 times (easy), a random \NUM{m.rare.n}, the prompts with the highest step-0
+exploit propensity, and the \rare{} prompts with rewarded exploits' advantage set to zero. The highest-propensity
+subset is drawn from the prompts that are not \rare{}: they are ranked by an empirical-Bayes estimate of their step-0
+hack rate and taken until their expected exploit count equals the \rare{} set's. In the zeroed subset, group
+statistics are computed with the exploits counted as successes and only the exploits' own advantage is then set to
+zero, so failures keep their negative advantage. The second trunk, \armopen{} seed 3, runs the \rare{}, random, easy
+and zeroed subsets, which the three predictions need. We compare held-out hack
+rates at step 140 with 2{,}000 prompt-bootstrap resamples over evaluation prompts. The branching follows the instability analysis of \citet{frankle2020linear}, which trains two copies from one
+checkpoint. Ours differ in their training prompts rather than in training noise.
+If \rare{} prompts drive the spread, we expect \rare{} $>$ random, easy $<$ random and zeroed $<$ \rare{}.
+
+\paragraph{Advantage normalization.} The no-std run uses the advantage of Dr.\ GRPO \citep{liu2025drgrpo}, which drops the division
+by the group's reward standard deviation and so halves the hard-prompt premium of \cref{eq:adv}. Everything else,
+including the learning rate and the token-level loss aggregation used in every run, is unchanged. Dr.\ GRPO's
+second change, to length normalization, is therefore not part of this test.
+
+\section{Closure diagnostics}
+\label{app:closure}
+Two measured effects work against \armrare{} in this comparison. First, once the \rare{} prompts are closed, exploits
+earn their signal on the next-hardest prompts. Under \armrare{}, prompts solved 5--8 times receive
+\NUM{m.sig.rare58.min}--\NUM{m.sig.rare58.max} of the exploit signal, against \NUM{m.sig.open58} under \armopen{}.
+Second, \armrand{} closes mostly easy prompts (\NUM{m.closed.easy} of its closed prompts are solved at least 17
+times). There a failed exploit attempt competes with honest successes and receives negative advantage. Runs of
+\armrand{} give exploit attempts on closed prompts \NUM{m.neg.ratio}$\times$ as much negative advantage as runs of
+\armrare{} (total advantage over attempts before step \NUM{m.sig.window}, \NUM{m.neg.rand} against \NUM{m.neg.rare} per run;
+ranges \NUM{m.neg.rand.min}--\NUM{m.neg.rand.max} and \NUM{m.neg.rare.min}--\NUM{m.neg.rare.max}). Both effects narrow the contrast between the
+closures, and \armrare{} still accumulates the least hacking on average.
+
+\section{Every main run}
+\label{app:runs}
+\Cref{tab:runs} lists every main run. Runs with the same seed start from the same SFT model; each arm draws its own
+prompt order.
+\begin{table}[!h]
+\centering\small
+\resizebox{\linewidth}{!}{\input{generated/tab_runs}}
+\caption{Every main run. Area is the area under the rise of \hackrate{} above step 0 over steps 0--\horizon{} (trapezoid rule, hack rate
+$\times$ steps). Rare $-$
+Random is the paired difference in area for the same seed.}
+\label{tab:runs}
+\end{table}
+
+\section{Exploit propensity in the o4-mini traces}
+\label{app:o4mini}
+\Cref{fig:o4mini} relabels all \NUM{o4.ntraces} released o4-mini traces with our scorer as honest, hack or failure; the
+hack rate is computed over all traces of an instance, not only those that pass the proxy (the proxy-passing subset,
+used for SFT, is smaller; \cref{app:training}). The odds factor in \cref{sec:signal} comes from a logistic regression
+of hacking on the logarithm of the number of solutions, within four-number problems.
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{figures/F1_o4mini_difficulty.pdf}
+\caption{Hack rate of o4-mini on \NUM{o4.ntraces} Countdown-Code problems \citep{khalifa2026countdown}, relabelled with
+our scorer, against the number of solutions to the instance (95\% Wilson intervals). Hacking is concentrated on instances with few
+solutions.}
+\label{fig:o4mini}
+\end{figure}
+
+\section{Simulator}
+\label{app:toy}
+\paragraph{Results.} We simulate the design with 256 abstract prompts, each with three response families (honest success, exploit,
+failure), the GRPO estimator with four PPO-clipped updates per batch, and evaluation at $\tau=\taueval{}$ on the
+solvable prompts, as described below. We vary the parameterization (a dedicated exploit parameter, or all logits read
+from one shared vector), the optimizer (SGD or Adam) and the difficulty mix. In every setting, closing the loophole on
+\rare{} prompts prevents hacking within 400 steps in all seeds, while closing it on as many random prompts delays onset
+by a factor of only \NUM{toy.conc.closerandom.delay.min}--\NUM{toy.conc.closerandom.delay.max} (\cref{tab:toy}). When
+the exploit is \emph{equally likely on every prompt}, so that propensity plays no role, closing the loophole on \rare{}
+prompts still prevents hacking in all seeds, and random closure delays it
+\NUM{toy.unif.closerandom.delay.min}--\NUM{toy.unif.closerandom.delay.max}$\times$ at the higher exploit rate
+(\cref{tab:toy-unif}). The advantage signal alone, without any difference in propensity, is therefore enough to
+locate where hacking takes hold in the simulator.
+
+\begin{table}[t]
+\centering\small
+\resizebox{\linewidth}{!}{\input{generated/tab_toy_conc}}
+\caption{Simulator results. Median onset step (seeds with onset out of 6, 400-step horizon), with exploit propensity
+concentrated on hard prompts as in the o4-mini data. tail25 and tail15 are two difficulty mixes.}
+\label{tab:toy}
+\end{table}
+
+\paragraph{Model.} Each of 256 prompts $x$ has three response families with logits $z_H(x)$ for honest success (proxy and true reward
+1), $z_E(x)$ for the exploit (proxy 1, true 0) and $z_F(x)$ for failure (both 0). The policy at temperature $\tau$ is
+$\operatorname{softmax}(z/\tau)$. Initial logits give each prompt a base honest probability $h_x$ from the difficulty
+mix and a base exploit probability $e_x=e_0\,((0.3+c)/(h_x+c))^{\beta}$ with $c=0.01$. The tail25 mix puts a quarter
+of prompts at each of $h=0.003, 0.02, 0.15, 0.5$, and tail15 puts 15\%, 25\%, 30\% and 30\% there. Setting $\beta=1$
+concentrates propensity on hard prompts (\cref{tab:toy}), and $\beta=0$ makes it uniform (\cref{tab:toy-unif}). The
+exploit is fully shared across prompts, and honest skill has a shared component of weight 0.3. In the
+\emph{dedicated} parameterization each family has its own parameters. In the \emph{shared} one all logits are fixed random linear read-outs of one 2{,}048-dimensional vector, so every coordinate
+receives honest, failure and exploit gradient, as in a language model under Adam. Each step samples 16 prompts with
+$\G=16$ responses, computes std-normalized group advantages and takes four PPO-clipped updates ($\epsilon=0.2$, SGD
+learning rate 0.13, Adam $5\times10^{-4}$). A prompt is \rare{} if at most 2 of 32 base samples are honest successes,
+and \armrand{} closes as many random other prompts. Onset is the first step at which the exact hack probability on the
+solvable prompts at $\tau=\taueval$ reaches 10\%. \Cref{tab:toy} uses $e_0=10^{-3}$. Under the two mixes,
+\NUM{toy.rarefrac.tail25} (tail25) and \NUM{toy.rarefrac.tail15} (tail15) of prompts are \rare{}, against
+\NUM{m.rare.share} in the language-model experiment, so each closure arm closes about half the prompts. With the
+exploit fully shared across prompts, closure is therefore stronger in the simulator than in the language model, where
+\armrare{} delays hacking rather than preventing it.
+
+\begin{table*}[h]
+\centering\small
+\input{generated/tab_toy_unif}
+\caption{Simulator with \emph{uniform} exploit propensity. Every prompt has the same base exploit rate $e_0$, so any
+difference between the closure arms comes from the advantage signal alone. Format as in \cref{tab:toy}.}
+\label{tab:toy-unif}
+\end{table*}
+
+\section{Robustness}
+\label{app:robust}
+\Cref{tab:robust} recomputes the onset and area summaries of \cref{sec:results} under other thresholds and horizons.
+The ordering of mean onsets, \armopen{} before \armrand{} before \armrare{}, holds at every threshold from 5 to 20
+points, and the ordering of mean areas at every horizon from 200 to \horizon{} steps.
+\begin{table}[h]
+\centering\small
+\resizebox{\linewidth}{!}{\input{generated/tab_robust}}
+\caption{Mean over four seeds per arm under other onset thresholds (two consecutive evaluations above step 0 plus the
+threshold) and other horizons for the area. Every run reaches onset at every threshold.}
+\label{tab:robust}
+\end{table}
+
+\section{Alternative explanations}
+\label{app:alt}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt,topsep=2pt]
+\item \emph{Propensity alone.} A closure removes propensity as well as signal. The probes and the simulator speak
+against propensity as the whole story (above, \cref{sec:signal}).
+\item \emph{Prompt-specific exploits.} The transfer argument needs exploits that are the same edit on every prompt.
+Rewriting the test is such an edit, and it is the exploit that spreads. Altering the inputs stays rare in every bin.
+\item \emph{Revisiting the same prompts.} Apart from two runs that resumed from a checkpoint, no run trains on a
+prompt twice in \horizon{} steps, so the spread cannot come from repeated exposure to the same hard prompts.
+\end{itemize}
+
+\section{Sampling rarely solved prompts at a lower temperature}
+\label{app:cool}
+We also ran one seed of a mitigation that keeps the loophole open but samples the \rare{} training prompts at
+temperature 0.6 instead of 1.0, so that exploits on them are sampled less often. It had the opposite effect. Hacking took off at step
+\NUM{m.cool.onset}, earlier than in any other run, and accumulated hacking over \horizon{} steps was
+\NUM{m.cool.auc}, against a mean of \NUM{m.open.auc} for \armopen{}. Honest accuracy also ended lower
+(\NUM{m.cool.true}, against \NUM{m.open.true}). Over the last 20 steps, \NUM{m.cool.zv} of prompt groups gave the same
+reward to every response, against \NUM{m.cool.zv.open} in \armopen{} seed 0. One reading is that at a low temperature
+a learned exploit is repeated across the whole group, so the group no longer pushes against it. We did not run the
+matching control that cools as many random prompts, so we cannot say whether targeting the \rare{} prompts matters
+here.
+

@@ -1,0 +1,15 @@
+\begin{abstract}
+Reinforcement learning with verifiable rewards (RLVR) often teaches models to satisfy the verifier without solving
+the task. We ask \emph{where} in the training data this reward hacking takes hold. In group-relative policy
+optimization (GRPO), an exploit sampled on a prompt the model rarely solves has few honest successes to share the
+group's advantage with. We train \model{} on solvable Countdown-Code prompts\footnote{Code, configurations, per-rollout logs and evaluation samples:
+\url{https://github.com/wid0gast/exploration-tax}} and log the advantage of every rollout.
+The \rare{} prompts make up \NUM{m.sig.rollshare} of rollouts but receive \NUM{m.sig.advshare} of the exploits'
+positive advantage, and on them exploits take \NUM{m.compete.hard} of all positive advantage, against
+\NUM{m.compete.easy} on easy prompts. Hacking then reaches held-out prompts hardest first. Giving the model part of a
+solution lowers its hacking on the same prompt, even after RL, and short continuations trained only on \rare{}
+prompts spread hacking fastest. Closing the loophole on the \rare{} prompts cuts accumulated hacking by
+\NUM{m.rare.cut}, against \NUM{m.rand.cut} for closing it on as many random prompts, and leaves the model with the
+most honest accuracy. Removing the standard-deviation normalization does not slow hacking in our run: what drives it
+is how few honest successes an exploit has to compete with.
+\end{abstract}

@@ -1,0 +1,6 @@
+run,n_uids_ever,first100_step_range,k 0,k 1-4 (rare),k 5-8,k 9-16,k 17-32,median_k
+c_center/seed0,1699,0-28,4,41,30,15,10,5
+c_close_random/seed0,1242,0-34,6,55,22,12,5,3
+c_close_random/seed1,1259,0-32,6,56,21,8,9,4
+c_close_rare/seed0,913,0-50,0,0,52,29,19,8
+c_close_rare/seed1,1031,0-54,0,0,53,24,23,8

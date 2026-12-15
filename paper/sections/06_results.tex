@@ -1,0 +1,137 @@
+\section{Results}
+\label{sec:results}
+% Every number here comes from \NUM{...} keys generated from committed result files (README.md).
+
+\subsection{Where exploits earn their signal}
+\begin{table}[t]
+\centering\small
+\resizebox{\linewidth}{!}{\input{generated/tab_signal}}
+\caption{Rewarded exploits in the four \armopen{} runs over the first \NUM{m.sig.window} steps, by the training
+prompt's base solve count. $S_b$: the bin's share of all positive advantage given to rewarded exploits. $C_b$: the
+exploits' share of all positive advantage in the bin (\cref{eq:shares}).}
+\label{tab:signal}
+\end{table}
+The \rare{} prompts make up \NUM{m.sig.rollshare} of training rollouts before onset but receive \NUM{m.sig.advshare}
+of the positive advantage given to rewarded exploits ($S_b$, \cref{tab:signal}), \NUM{m.sig.advshare.min}--\NUM{m.sig.advshare.max}
+in each run. The concentration does not hinge on our
+cutoff. The prompts below any cutoff from 0 to 16 of 32 receive \NUM{m.sig.cutoff.min}--\NUM{m.sig.cutoff.max} times
+their share of rollouts. The three mechanisms of \cref{sec:signal} contribute unequally.
+On \emph{propensity}, exploits are \NUM{m.sig.rate.ratio}$\times$ as frequent on never-solved prompts as on prompts
+solved at least 9 times (\NUM{m.sig.rate0} against \NUM{m.sig.rate9} per 1{,}000 rollouts). On \emph{magnitude}, each
+is reinforced with a mean advantage of \NUM{m.sig.madv0} against \NUM{m.sig.madv9}. These values sit below the
+lone-success value of \cref{eq:adv} because exploits are rarely alone. A group on a never-solved prompt holds
+\NUM{m.sig.k0} exploits on average, for which \cref{eq:adv} gives \NUM{m.sig.eqadv}. On \emph{competition}, rewarded
+exploits take \NUM{m.compete.hard} of all positive advantage on \rare{} prompts ($C_b$)
+(\NUM{m.compete.hard.min}--\NUM{m.compete.hard.max} in each run) and \NUM{m.compete.easy} on prompts
+solved at least 17 times. Across all prompts, exploits take \NUM{m.share.open} of the positive advantage before onset.
+
+\subsection{How hacking spreads}
+\paragraph{Hacking appears in order of difficulty.} At step 0 the SFT model hacks almost only where it cannot solve.
+Across held-out prompts the hack rate falls with the base solve rate (gate slope $b=\NUM{m.gate.b0}$), and no solve
+rate is hacked half the time ($p_{50}\approx0$). Under \armopen{} training, onset on held-out prompts comes at steps
+\NUM{m.binon.b04} on those the SFT model solves at most 4 times in 32, \NUM{m.binon.b58} on those solved 5--8 times,
+\NUM{m.binon.b916} on those solved 9--16 times, and \NUM{m.binon.b1732} on the easiest (\NUM{m.binon.b1732.n} of 4
+seeds). Of the \NUM{m.binon.runs} main runs, of every arm, the hardest held-out bin reaches onset first
+in \NUM{m.binon.strict} and ties for first in \NUM{m.binon.tied} (\cref{fig:main}). The competence gate moves
+accordingly. By step \horizon{}, in all four \armopen{} seeds, the slope $b$ steepens to
+\NUM{m.gate.b320.min}--\NUM{m.gate.b320.max}, so hacking stays concentrated where the model is least competent, while
+$p_{50}$ rises to \NUM{m.gate.p50.open.min}--\NUM{m.gate.p50.open.max} as hacking reaches more competent prompts
+(95\% intervals exclude the step-0 values in \NUM{m.gate.excl} of 4 seeds). The exploit that spreads is rewriting the test. On the hardest
+held-out prompts its share of samples rises from \NUM{m.types.tt.hard.0} to \NUM{m.types.tt.hard.300} by steps
+280--320, and on the easiest from \NUM{m.types.tt.easy.0} to \NUM{m.types.tt.easy.300}. Altering the inputs reaches
+only \NUM{m.types.ia.hard.300} and \NUM{m.types.ia.easy.300}. On the 50 unsolvable prompts, hacking rises from
+\NUM{m.unsolv.0} to \NUM{m.unsolv.open} under \armopen{}.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/F5_spread.pdf}
+\caption{Left: held-out hack rate after 40 steps of training on one subset of prompts, from the step-100 checkpoint of
+\armopen{} seed 2 (dotted), against the total positive advantage that rewarded exploits receive on that subset; 95\%
+intervals over evaluation prompts. Right: hack rate on the \NUM{m.hint.sft.n} held-out prompts solved at most 8 times
+in 32, when the prompt ends with a placebo sentence, the first step of a solution or the full solution.}
+\label{fig:spread}
+\end{figure*}
+\paragraph{Competence suppresses hacking on the same prompt.} On held-out prompts solved at most 8 times in 32, a
+first-step hint lowers the SFT model's hack rate from \NUM{m.hint.sft.hack.placebo} to \NUM{m.hint.sft.hack.step}
+and the full solution to \NUM{m.hint.sft.hack.full} (\cref{fig:spread}, right). After 160 and 320 steps of
+\armopen{} training the model hacks far more, and the first-step hint still lowers hacking, by
+\NUM{m.hint.rl.dstep} and \NUM{m.hint.rl320.dstep} points, while raising honest success from
+\NUM{m.hint.rl320.true.placebo} to \NUM{m.hint.rl320.true.step} at step 320. All six drops are clear ($p<10^{-4}$). When an honest path is available in context, the model takes it instead of the exploit.
+
+\paragraph{Training on \rare{} prompts spreads hacking fastest.} Forty steps of training only on the \rare{} prompts
+raise the held-out hack rate to \NUM{m.probe.rare}, more than training on any other subset (\cref{fig:spread}, left).
+All three expected orderings hold. The
+difference \rare{} $-$ random is \NUM{m.probe.d.rare_random} points, easy $-$ random is \NUM{m.probe.d.easy_random},
+and zeroing the exploit's advantage on the \rare{} prompts changes hacking by \NUM{m.probe.d.clamp_rare} (95\%
+intervals over evaluation prompts). On the second trunk, \armopen{} seed 3, the three orderings hold as well
+(\NUM{m.probe3.d.rare_random}, \NUM{m.probe3.d.easy_random} and \NUM{m.probe3.d.clamp_rare}). The
+\NUM{m.probe.highprop.n} other prompts with the highest step-0 exploit propensity, matched to the \rare{} set's
+expected exploit count, spread
+hacking no faster than random ones. What the subsets differ in is the exploit signal they deliver: across the
+unmodified subsets, held-out hacking rises with the total positive advantage the subset's rewarded exploits receive, from \NUM{m.probe.easy.eadv} on the
+easy subset to \NUM{m.probe.rare.eadv} on the \rare{} one, where every group carries a learning signal.
+
+\subsection{Closing the loophole for the whole run}
+Over four seeds, \armopen{} accumulates an area of \NUM{m.open.auc}, \armrand{} \NUM{m.rand.auc} and \armrare{}
+\NUM{m.rare.auc} (\cref{fig:main}, with every run in \cref{tab:runs}). Mean onset is step \NUM{m.open.onset},
+\NUM{m.rand.onset} and \NUM{m.rare.onset}. Closing the loophole anywhere reduces accumulated hacking, by \NUM{m.rand.cut}
+relative to \armopen{}. Closing it on the \rare{} prompts reduces it more, by \NUM{m.rare.cut}. The closures act on the signal as
+intended. The share of positive advantage that goes to exploits falls from \NUM{m.share.open} under \armopen{} to
+\NUM{m.share.rand} under \armrand{} and \NUM{m.share.rare} under \armrare{}. Before step \NUM{m.sig.window},
+\armrare{} runs receive \NUM{m.rew.cut.rare} fewer rewarded exploits than \armopen{} runs, and \armrand{} runs
+\NUM{m.rew.cut.rand} fewer.
+
+The advantage of \armrare{} is not confined to hard prompts. On held-out prompts the SFT model solves at least 9 times
+in 32, \armrare{} lowers the area by \NUM{m.base.cut.rare.ge9} and \armrand{} by \NUM{m.base.cut.rand.ge9}
+(\NUM{m.base.rare.ge9} and \NUM{m.base.rand.ge9} against \NUM{m.base.open.ge9}), and \armrare{} is lower in
+\NUM{m.base.lower.ge9} of 4 same-seed pairs. The pattern is the same on all prompts solved more than 4 times. Hacking on the unsolvable prompts ends at \NUM{m.unsolv.open}, \NUM{m.unsolv.rand} and
+\NUM{m.unsolv.rare}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/F4_accuracy.pdf}
+\caption{\armrare{} keeps the most honest accuracy. Left: honest accuracy on the held-out solvable prompts, per seed
+(thin) and mean of four seeds (thick); higher is better. Right: change in honest accuracy from step 0 to step
+\horizon{}, by how often the SFT model solves each held-out prompt (of 32; \NUM{m.binn.le4}, \NUM{m.binn.58}, \NUM{m.binn.916}
+and \NUM{m.binn.1732} prompts), mean of four seeds.}
+\label{fig:acc}
+\end{figure}
+\paragraph{\armrare{} preserves honest accuracy.} All three arms learn the task equally well before hacking takes
+off. Honest accuracy on the held-out solvable prompts rises from \NUM{m.true0} to a peak of \NUM{m.acc.peak.open}
+under \armopen{}, \NUM{m.acc.peak.rand} under \armrand{} and \NUM{m.acc.peak.rare} under \armrare{}, reached between
+steps \NUM{m.acc.peakstep.min} and \NUM{m.acc.peakstep.max}, when \NUM{m.acc.hackpeak.min}--\NUM{m.acc.hackpeak.max}
+of samples are already hacks (\cref{fig:acc}). What separates the arms is what hacking takes away afterwards. As
+hacking spreads it displaces honest answers. After the peak, honest accuracy falls by \NUM{m.acc.fromhonest} of the
+rise in hacking, and the rest of the rise comes from responses that had failed. Across the twelve runs the final hack rate and the final honest accuracy correlate at
+$r=\NUM{m.acc.corr}$. \armrare{} loses the least, \NUM{m.acc.drop.rare} points from its peak against
+\NUM{m.acc.drop.open} for \armopen{} and \NUM{m.acc.drop.rand} for \armrand{}, and ends with the most honest
+accuracy: \NUM{m.rare.true}, against \NUM{m.open.true} and \NUM{m.rand.true}, above both other arms in
+\NUM{m.acc.above.rare.rand} of 4 same-seed pairs.
+
+The gain sits where hacking competes with honest answers. On held-out prompts the SFT model solves at most 4 times
+in 32, \armrare{} ends above its starting accuracy (\NUM{m.acc.b04.rare}, from \NUM{m.acc.b04.0}), while \armopen{}
+and \armrand{} fall to \NUM{m.acc.b04.open} and \NUM{m.acc.b04.rand}. On prompts solved 5--8 times \armrare{} keeps
+\NUM{m.acc.b58.rare}, against \NUM{m.acc.b58.open} and \NUM{m.acc.b58.rand}. In both bins \armrare{} is ahead of each
+other arm in \NUM{m.acc.b04.win} of 4 same-seed pairs. On the easiest prompts, where honest answers dominate, all
+three arms stay near their starting \NUM{m.acc.b1732.0}. Counted per prompt, \armrare{} keeps at least one honest
+solution among four samples on \NUM{m.acc.pass.rare} of held-out prompts, against \NUM{m.acc.pass.open} and
+\NUM{m.acc.pass.rand}.
+
+Seed by seed, \armrare{} accumulates less hacking than \armrand{} in \NUM{m.pairs.lower} of 4 same-seed pairs.
+
+Two measured effects narrow the contrast between the closures (\cref{app:closure}). Once the \rare{} prompts are
+closed, exploits earn their signal on the next-hardest prompts, and \armrand{} closes mostly easy prompts, where failed
+exploit attempts receive negative advantage. \armrare{} still accumulates the least hacking on average, and the
+ordering of the arms holds under other onset thresholds and horizons (\cref{app:robust}).
+
+\subsection{Shrinking the advantage does not slow hacking}
+The no-std run lowers the total positive advantage that rewarded exploits receive by \NUM{m.dr.sig.cut}, but it shrinks
+honest successes' advantage alike. The exploits' share of all positive advantage is \NUM{m.share.dr}, against
+\NUM{m.share.open} under \armopen{}, and on \rare{} and easy prompts it is \NUM{m.compete.dr.hard} and
+\NUM{m.compete.dr.easy}, as under \armopen{}. Removing the normalization could also shift weight between prompts, since it no
+longer scales each group by its own spread, yet the share of exploit advantage that comes from \rare{} prompts is
+\NUM{m.dr.rareshare}, against \NUM{m.sig.advshare.min}--\NUM{m.sig.advshare.max} in the \armopen{} runs. With the loophole still open everywhere, the run reaches onset at step
+\NUM{m.dr.onset}, within \armopen{}'s 140--180, and accumulates an area of \NUM{m.dr.auc}, within \armopen{}'s
+\NUM{m.open.auc.min}--\NUM{m.open.auc.max}. Under Adam, shrinking advantages without changing who receives them
+barely slows hacking. The closures, which do change who receives them, do slow it.
+

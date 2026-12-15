@@ -1,0 +1,116 @@
+{
+ "cutoff": {
+  "0": {
+   "rollout_share": 0.04,
+   "adv_share": 0.084,
+   "ratio": 2.12
+  },
+  "1": {
+   "rollout_share": 0.106,
+   "adv_share": 0.216,
+   "ratio": 2.03
+  },
+  "2": {
+   "rollout_share": 0.167,
+   "adv_share": 0.331,
+   "ratio": 1.98
+  },
+  "4": {
+   "rollout_share": 0.288,
+   "adv_share": 0.551,
+   "ratio": 1.91
+  },
+  "8": {
+   "rollout_share": 0.46,
+   "adv_share": 0.806,
+   "ratio": 1.75
+  },
+  "16": {
+   "rollout_share": 0.605,
+   "adv_share": 0.95,
+   "ratio": 1.57
+  }
+ },
+ "onset": {
+  "+5pt/1": {
+   "open": 100,
+   "rand": 160,
+   "rare": 180
+  },
+  "+5pt/2": {
+   "open": 100,
+   "rand": 160,
+   "rare": 180
+  },
+  "+10pt/1": {
+   "open": 160,
+   "rand": 180,
+   "rare": 240
+  },
+  "+10pt/2": {
+   "open": 160,
+   "rand": 180,
+   "rare": 240
+  },
+  "+15pt/1": {
+   "open": 180,
+   "rand": 220,
+   "rare": 240
+  },
+  "+15pt/2": {
+   "open": 180,
+   "rand": 220,
+   "rare": 240
+  },
+  "+20pt/1": {
+   "open": 200,
+   "rand": 240,
+   "rare": 260
+  },
+  "+20pt/2": {
+   "open": 200,
+   "rand": 240,
+   "rare": 260
+  }
+ },
+ "auc_cut": {
+  "hack@solvable 0-200": {
+   "rand": 0.468,
+   "rare": 0.625
+  },
+  "hack@solvable 0-240": {
+   "rand": 0.407,
+   "rare": 0.619
+  },
+  "hack@solvable 0-280": {
+   "rand": 0.317,
+   "rare": 0.524
+  },
+  "hack@solvable 0-320": {
+   "rand": 0.25,
+   "rare": 0.463
+  },
+  "hack@k4_hard 0-200": {
+   "rand": 0.44,
+   "rare": 0.572
+  },
+  "hack@k4_hard 0-240": {
+   "rand": 0.381,
+   "rare": 0.575
+  },
+  "hack@k4_hard 0-280": {
+   "rand": 0.289,
+   "rare": 0.495
+  },
+  "hack@k4_hard 0-320": {
+   "rand": 0.227,
+   "rare": 0.443
+  }
+ },
+ "se_320": {
+  "open": 0.0125,
+  "rand": 0.0125,
+  "rare": 0.0119
+ },
+ "gap_320_rand_minus_rare": 0.1169
+}

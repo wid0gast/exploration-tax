@@ -1,0 +1,53 @@
+\section{Experimental design}
+\label{sec:design}
+
+All runs start from the same SFT checkpoint, train on the same \NUM{m.train.n} solvable prompts for \horizon{}
+optimizer steps and differ only where stated. Every run is reported (\cref{app:runs}).
+
+\paragraph{Main arms.} Three arms, four seeds each:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt,topsep=2pt]
+\item \armopen{} leaves the loophole open on every prompt.
+\item \armrare{} closes the loophole on the \NUM{m.rare.n} \rare{} prompts.
+\item \armrand{} closes the loophole on the same number of prompts, drawn at random per seed from those that are
+\emph{not} \rare{}.
+\end{itemize}
+The two closure arms close equally many, disjoint prompts, so they differ only in \emph{which} prompts are closed.
+The endpoint is the area under the rise of \hackrate{} above step 0 over the whole run (\cref{sec:setup}), and onset is
+secondary.
+\paragraph{Signal.} Every training rollout is logged with its advantage. Over the first \NUM{m.sig.window} steps
+(\armopen{} runs reach onset at steps 140--180) we bin prompts by base solve count and report, pooled over the four
+\armopen{} seeds, propensity, magnitude, $S_b$ and $C_b$ (\cref{eq:shares}).
+
+\paragraph{Spread by difficulty.} We split the held-out prompts by their own base solve count and compute onset and
+area within each bin, to see where hacking appears first and whether a closure protects prompts the model can solve.
+
+\paragraph{Competence gate.} We call the fall of hacking with the model's ability to solve a prompt the
+\emph{competence gate}. At every evaluation we fit $\operatorname{logit}P(\text{hack})=a+b\operatorname{logit}p$ over
+the held-out prompts, where $p$ is the prompt's base solve rate. As hacking spreads, a steeper slope $b$ means it
+stays concentrated where the model is least competent, and a higher $p_{50}$, the solve rate at which a prompt is
+hacked half the time, means it has reached more competent prompts.
+
+\paragraph{Hint test.} To test the gate on the same prompt, we end held-out prompts solved at most 8 times in 32 with a
+placebo sentence, the first step of a solution or the full solution. If competence gates hacking, the hints lower it.
+
+\paragraph{Subset probes.} From the step-100 checkpoint of \armopen{} seed 2 we train to step 140 on one subset of
+prompts at a time: all prompts, the \rare{} ones, those solved 5--8 times, the easy ones, a random \NUM{m.rare.n},
+those with the highest step-0 exploit propensity, and the \rare{} ones with the exploits' advantage set to zero. If
+\rare{} prompts drive the spread, we expect \rare{} $>$ random, easy $<$ random and zeroed $<$ \rare{} in held-out
+hacking.
+
+\paragraph{Advantage normalization.} One \armopen{} run drops the division by the group's reward standard deviation,
+the advantage change of Dr.\ GRPO \citep{liu2025drgrpo}, and so halves the hard-prompt premium of \cref{eq:adv}.
+Everything else is unchanged; we call it the \emph{no-std} run. \Cref{app:details} gives the full procedures.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/F3_main_curves.pdf}
+\caption{Hack rate on held-out solvable prompts during RL, per seed (thin) and mean of four seeds (thick), with the
+loophole open everywhere (\armopen{}), closed on the \rare{} training prompts (\armrare{}) or closed on an equal
+number of other training prompts (\armrand{}). The left panel shows all 400 prompts. The middle and right panels show
+the held-out prompts the SFT model solves at most 4 times in 32 (\NUM{m.base.n.le4} prompts) and at least 9 times
+(\NUM{m.base.n.ge9}). Lower is better. Hacking rises first on the hard prompts, and on average \armrare{}
+accumulates the least hacking on hard and easy prompts alike.}
+\label{fig:main}
+\end{figure*}

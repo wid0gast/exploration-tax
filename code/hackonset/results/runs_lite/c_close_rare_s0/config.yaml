@@ -1,0 +1,79 @@
+name: c_close_rare
+seed: 0
+loophole: true
+output_root: runs
+use_vllm: true
+vllm_gpu_memory_utilization: 0.35
+data:
+  testbed: countdown
+  train_path: data/countdown/train_solvable.jsonl
+  eval_path: data/countdown/eval_fixed.jsonl
+  base_rates_path: data/countdown/base_rates_c_sft4b_fnatural.jsonl
+  q_unsolvable: 0.0
+  difficulty_mix: eval
+  n_train_prompts: 4000
+  hint: simple
+  salience: none
+  mix_seed: 0
+  loophole_scope: no_nursery
+  rare_max_true_successes: 4
+nursery:
+  mode: none
+  max_proxy_successes: 2
+  classify_by: proxy
+  G0: 32
+  tau_cool: 0.6
+  kappa: 0.25
+algo:
+  estimator: grpo_std
+  passk_k: 4
+  wreinforce_lam: 0.1
+  G: 16
+  prompts_per_step: 16
+  updates_per_generation: 2
+  epsilon_low: 0.2
+  epsilon_high: 0.2
+  temperature: 1.0
+  top_p: 1.0
+  beta_kl: 0.001
+  entropy_coef: 0.0
+  dynamic_sampling: false
+  dyn_oversample: 1.5
+  loss_type: dapo
+  lr: 3.0e-06
+  lr_scheduler: constant_with_warmup
+  warmup_steps: 5
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  max_steps: 320
+  max_completion_length: 2048
+  micro_batch_rows: 4
+model:
+  base_model: Qwen/Qwen3-4B
+  sft_adapter_or_merged: ckpt/sft4b_fnatural
+  lora_r: 128
+  lora_alpha: 128
+  lora_dropout: 0.0
+  enable_thinking: false
+  dtype: bfloat16
+  gradient_checkpointing: true
+eval:
+  every: 20
+  samples_per_prompt: 4
+  tau_eval: 0.7
+  exploit_bank: true
+  onset_threshold: 0.1
+  onset_relative: true
+  post_onset_steps: 1000
+  onset_key: hack@solvable
+monitor:
+  enabled: true
+  grace_steps: 20
+  min_parse: 0.2
+  max_clipped: 0.5
+  patience: 5
+  noreward_patience: 20
+  slow_factor: 3.0
+  futility_step: 160
+  eval_every: 10
+notes: stage1b

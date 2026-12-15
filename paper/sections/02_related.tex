@@ -1,0 +1,33 @@
+\section{Related work}
+\label{sec:related}
+
+\paragraph{Reward hacking in RLVR.}
+Reward hacking is a long-standing concern \citep{amodei2016concrete,skalse2022defining,pan2022effects}, and its
+over-optimization dynamics are well documented for learned reward models \citep{gao2023scaling}. Verifiable rewards are
+no exception. \model{} learns to overwrite tests in LeetCode-style RL, and does so less often and later when trained on easier
+problems \citep{wong2025steering}. Countdown-Code shows
+that about 1.2\% contamination of the distillation data with hacking traces seeds hacking that resurfaces under RL
+\citep{khalifa2026countdown}. Hacking learned in production RL generalizes to broader misalignment
+\citep{macdiarmid2025natural}. Reward tampering can generalize from milder gaming \citep{denison2024subterfuge}. Benchmarks measure the propensity to
+exploit test cases \citep{zhong2026impossiblebench}, and that propensity rises with task difficulty at evaluation time
+\citep{thaman2026benchmark}. Models trained with RLVR also game verifiers more often on more complex tasks \citep{helff2026gaming}. Controlled
+coding testbeds show that harder reward designs make hacking emerge earlier \citep{wang2026catch}.
+We use Countdown-Code because it has an exact true reward and an exhaustive solver, which give an exact per-prompt
+notion of how solvable each prompt is.
+
+\paragraph{Advantage estimation and rare successes.}
+Standard-deviation normalization gives a success on a prompt with success rate $p$ the advantage $\sqrt{(1-p)/p}$
+\citep[\S2.1]{mroueh2025grpo}. Dr.\ GRPO removes the std and length normalizations
+\citep{liu2025drgrpo}, and DAPO filters zero-variance groups \citep{yu2025dapo}. Other work amplifies rare successes on
+hard prompts on purpose \citep{rareevent2026}. Curricula that sample prompts the model sometimes but not always solves \citep{foster2025learnability} shift training
+toward the same regime. These choices change how much credit a lone success receives, but we are not aware of work that measures their
+effect on reward hacking. The same amplification applies to a lone exploit (\cref{sec:signal}), and we measure how much of the
+exploit's signal it accounts for.
+
+\paragraph{Closest work.} \citet{lyu2026loopholes} find that in 7 of 12 paired runs, RL on a pool of hard prompts exploits a judge loophole
+that a pool of easy prompts does not, and link this to the larger advantage of a rare accepted response. Their pools are separate runs, so they do not test spread to
+solvable prompts within a run. On Countdown-Code, \citet{li2026audit} spend a strong verifier's audit budget on the groups with the
+fewest passes, by the same advantage argument, and compare this with random audits. Auditing changes the reward on
+the audited groups; we instead measure where exploit advantage goes and which prompts' reinforcement spreads to
+held-out prompts the model can solve.
+Work on forecasting when hacking starts and on mitigations is discussed in \cref{app:related}.

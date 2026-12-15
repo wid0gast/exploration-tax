@@ -1,0 +1,34 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{Where hacking takes hold.}
+The measurements agree on the location. Exploits earn most of their learning signal on \rare{} prompts, mainly
+because few honest successes compete with them there. Hacking then reaches held-out prompts hardest first, spreads
+fastest from training on \rare{} prompts, and gives way on a prompt when an honest path is available in context.
+
+\paragraph{What carries the signal.}
+Of the three mechanisms, competition is the one our interventions move. The no-std run halves the magnitude premium but
+leaves the exploits' share of the positive advantage, and the speed of hacking, unchanged. With an optimizer that is
+invariant to the scale of the gradient this is expected. Propensity is real, and exploits are
+\NUM{m.sig.rate.ratio}$\times$ as frequent on never-solved prompts. Yet training on the highest-propensity prompts spreads hacking no faster than
+training on random ones. Training on \rare{} prompts does spread it faster, and zeroing the exploits' advantage on
+those prompts removes most of that excess. The zeroed probe removes the exploits' own positive advantage but keeps the negative advantage on failures, so it
+cannot separate a large advantage from any positive advantage. The no-std run speaks to that question instead.
+Propensity alone, prompt-specific exploits and repeated exposure to the same hard prompts do not account for the
+results (\cref{app:alt}).
+
+\paragraph{Closing the loophole over a full run.}
+Over 40 steps, the prompts trained on make a large difference. Over 320 steps, closing the loophole on the \rare{}
+prompts still reduces hacking more than an equal-sized random closure, on easy held-out prompts as well as hard ones,
+and preserves the most honest accuracy, above the starting level on the hardest held-out prompts. Two measured effects
+keep the gap from being larger: once the \rare{} prompts are closed, the prompts solved 5--8 times carry most of the
+exploit signal, and \armrand{} closes mostly easy prompts, where exploit attempts are punished. Both follow from the
+same account. Exploits are reinforced wherever honest successes are scarcest, and removing the hardest prompts shifts that reinforcement to the next-hardest ones.
+
+\paragraph{Implications.}
+In our setting, prompts the model rarely solves are where exploits are reinforced most, and they transmit hacking
+fastest. Prompt selection that favours hard prompts therefore concentrates training where exploits are reinforced.
+Our results suggest spending verification and monitoring effort first where the policy rarely succeeds honestly.
+\citet{li2026audit} likewise audit the groups with the fewest passes first. In our runs, closing the loophole
+there also preserved the most honest accuracy. Rescaling the advantage did not help in
+our run; what mattered was whether an exploit competed with honest successes.

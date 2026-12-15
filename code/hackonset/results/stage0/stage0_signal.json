@@ -1,0 +1,37 @@
+{
+ "n_prompts": 3500,
+ "bins": {
+  "0/32": {
+   "share_prompts": 0.029714285714285714,
+   "share_exploits": 0.05400676598326826,
+   "mean_adv_rewarded_exploit": 1.9913465099535068,
+   "share_lone": 0.06431719241845826,
+   "share_exploit_adv_mass": 0.08081085168303621,
+   "share_exploit_adv_mass_drgrpo": 0.07031193503552251
+  },
+  "1-2/32": {
+   "share_prompts": 0.13057142857142856,
+   "share_exploits": 0.21624216019926218,
+   "mean_adv_rewarded_exploit": 1.7835917039255025,
+   "share_lone": 0.02950157903188395,
+   "share_exploit_adv_mass": 0.2898080800361663,
+   "share_exploit_adv_mass_drgrpo": 0.26895739926293083
+  },
+  "3-8/32": {
+   "share_prompts": 0.286,
+   "share_exploits": 0.430396680919929,
+   "mean_adv_rewarded_exploit": 1.3960072868738247,
+   "share_lone": 0.003423711595158941,
+   "share_exploit_adv_mass": 0.451472470726764,
+   "share_exploit_adv_mass_drgrpo": 0.4674175236410748
+  },
+  "9-32/32": {
+   "share_prompts": 0.5537142857142857,
+   "share_exploits": 0.29935439289754057,
+   "mean_adv_rewarded_exploit": 0.790927408480274,
+   "share_lone": 2.0943811941323836e-06,
+   "share_exploit_adv_mass": 0.17790859755403346,
+   "share_exploit_adv_mass_drgrpo": 0.19331314206047165
+  }
+ }
+}

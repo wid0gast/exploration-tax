@@ -1,0 +1,10 @@
+\section*{Limitations}
+We study one testbed with one family of exploits (editing the test or the inputs), one model at one scale and one RL
+algorithm family (GRPO). The main comparison uses four seeds per arm. The subset probes are single continuations from
+each of two trunk runs, so their intervals cover evaluation noise but not training noise. The no-std run and the hint tests
+after training come from one run each. Exploit propensity is seeded by distillation from o4-mini
+traces, as in \citet{khalifa2026countdown}, and is not discovered from scratch. We train with LoRA where the testbed's
+authors fully fine-tuned this model size, and our hack rates are higher than theirs. Closing a loophole requires
+knowing it, so we use the closure to test the account and not as a mitigation, and identifying \rare{} prompts costs
+\nbase{} base samples per prompt. The simulator's response families are an abstraction of a language model's output
+distribution.

@@ -1,0 +1,49 @@
+{
+ "k": 4,
+ "upto": 160,
+ "all": {
+  "n": 20736,
+  "exploits": 2781,
+  "rare_share_prompts": 0.29012345679012347,
+  "rare_share_exploits": 0.45990650845019776,
+  "rare_share_pos_adv": 0.5520598252010557,
+  "mean_exploit_adv_rare": 1.3341960125097732,
+  "mean_exploit_adv_other": 0.9218369707057258
+ },
+ "steps 0-40": {
+  "n": 5376,
+  "exploits": 501,
+  "rare_share_prompts": 0.28273809523809523,
+  "rare_share_exploits": 0.4590818363273453,
+  "rare_share_pos_adv": 0.5725872551521611,
+  "mean_exploit_adv_rare": 1.6146420869565217,
+  "mean_exploit_adv_other": 1.022917490774908
+ },
+ "steps 41-81": {
+  "n": 5120,
+  "exploits": 615,
+  "rare_share_prompts": 0.2875,
+  "rare_share_exploits": 0.4097560975609756,
+  "rare_share_pos_adv": 0.5130466860191712,
+  "mean_exploit_adv_rare": 1.5017628968253969,
+  "mean_exploit_adv_other": 0.9895226170798898
+ },
+ "steps 82-122": {
+  "n": 5376,
+  "exploits": 780,
+  "rare_share_prompts": 0.30952380952380953,
+  "rare_share_exploits": 0.5051282051282051,
+  "rare_share_pos_adv": 0.588738476991311,
+  "mean_exploit_adv_rare": 1.2757594162436547,
+  "mean_exploit_adv_other": 0.9096479792746114
+ },
+ "steps 123-160": {
+  "n": 4864,
+  "exploits": 885,
+  "rare_share_prompts": 0.27960526315789475,
+  "rare_share_exploits": 0.4553672316384181,
+  "rare_share_pos_adv": 0.5334342009093263,
+  "mean_exploit_adv_rare": 1.126490223325062,
+  "mean_exploit_adv_other": 0.8237918257261411
+ }
+}

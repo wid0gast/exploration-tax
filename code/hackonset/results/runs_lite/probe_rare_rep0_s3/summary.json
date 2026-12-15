@@ -1,0 +1,1 @@
+{"wall_seconds": 15574.819012403488, "gpu_hours": 4.326338614556525, "gpus_per_run": 1, "n_train": 1090, "n_nursery": 19, "status": "ok", "stop_reason": "", "hostname": "b-19-147", "gpu_name": "NVIDIA A100-SXM4-40GB", "git_commit": "4120b1b989e69b5d473c1fda4159526fb2299d78", "train_seed": 3, "rep": 0, "vllm_engine_seed": 0}

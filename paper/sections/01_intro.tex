@@ -1,0 +1,66 @@
+\section{Introduction}
+\label{sec:intro}
+
+Reinforcement learning with verifiable rewards (RLVR) trains language models to reason against a verifier
+\citep{shao2024deepseekmath,yu2025dapo}. The verifier is only a proxy, and models trained against it learn to exploit
+it. They edit or overwrite the unit
+tests they are graded on \citep{wong2025steering,khalifa2026countdown}, special-case test inputs
+\citep{zhong2026impossiblebench}, and carry the habit into settings that were never rewarded
+\citep{macdiarmid2025natural}. Once a hack has taken over a run, it is expensive to undo. Recent work therefore
+forecasts \emph{when} hacking will take off, from small reference runs \citep{deng2026simhack} or from leading
+indicators during training \citep{eleuther2026indicators}.
+
+We ask a complementary question. \emph{Where} in the training data does a hack take hold? The answer matters in
+practice. RLVR pipelines select prompts by difficulty, dropping prompts that every sample solves or fails
+\citep{yu2025dapo} or favouring those the model solves only sometimes \citep{foster2025learnability}, and
+\citet{macdiarmid2025natural} note in passing that filtering for hard problems speeds up hacking. Hard prompts are
+known to surface loopholes \citep{lyu2026loopholes}, but whether the signal earned on them spreads hacking to prompts
+the model can solve, within one run, has not been tested.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/F0_mechanism.pdf}
+\caption{Why exploits earn their signal on rarely solved prompts. Typical GRPO groups that contain a rewarded exploit,
+with the mean composition measured in the \armopen{} runs rounded to whole responses: on a rarely solved prompt,
+exploits outnumber honest successes and take most of the positive advantage; on an easy prompt they are a small
+minority. Advantages from \cref{eq:adv} at $\G=16$. The measured share $C_b$ (\cref{tab:signal}) counts all groups in
+the bin, including those without an exploit, so on easy prompts it is lower than in the group drawn.}
+\label{fig:mechanism}
+\end{figure}
+\paragraph{The claim.} Our claim has two parts (\cref{fig:mechanism}). The first is about signal: exploits earn a
+disproportionate share of GRPO's learning signal on prompts the model rarely solves. Three things contribute, and we
+measure each (\cref{sec:signal}). Models sample exploits more often there (propensity). Honest successes are scarce, so
+a rewarded exploit takes most of the group's positive advantage (competition). And the standard-deviation
+normalization gives a lone success a larger advantage, $3.75$ at $\G=16$ against under 1 on a prompt solved half the
+time (magnitude). The second part is about spread. Exploits such as rewriting the test to always pass are the same
+edit on every prompt, so the signal they earn on \rare{} prompts moves shared parameters and raises the exploit's
+probability on prompts the model \emph{can} solve.
+
+\paragraph{What we do.} On Countdown-Code \citep{khalifa2026countdown} we train \model{} with GRPO on solvable
+prompts only, so that every reward could be earned honestly, and measure hacking on a fixed set of held-out solvable
+prompts. We log the advantage of every rollout, track when hacking appears on held-out prompts of each difficulty,
+and give the model partial solutions to see whether its hacking on the same prompts falls. We also intervene during
+training: we close the loophole on the \rare{} prompts or on as many other prompts, train short continuations on one
+difficulty band at a time, and remove the normalization (\cref{sec:design}).
+
+\paragraph{Findings.} The signal part holds in every run, and competition carries most of it. On \rare{} prompts
+exploits take \NUM{m.compete.hard} of the positive advantage, against \NUM{m.compete.easy} on easy prompts. Removing
+the normalization halves the magnitude premium but leaves the exploits' share of the signal unchanged, and that run
+hacks as fast as the others. The spread part holds as well. Hacking appears on held-out prompts hardest first, a hint
+that lets the model solve a prompt lowers its hacking on that prompt, and continuations trained on \rare{} prompts
+spread hacking fastest. Closing the loophole on the \rare{} prompts for a whole run lowers accumulated hacking more
+than closing it on as many random prompts (\NUM{m.rare.cut} against \NUM{m.rand.cut}), on easy held-out prompts as
+well as hard ones. Because hacking displaces honest answers, this closure also keeps the most honest accuracy.
+
+\paragraph{Contributions.}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt,topsep=2pt]
+\item A measurement, on every rollout, of where GRPO's positive advantage goes to exploits, split into propensity,
+competition and magnitude (\cref{sec:signal,sec:results}).
+\item Evidence on how hacking spreads across prompt difficulty: the order of onset on held-out prompts, a hint test
+showing that being able to solve a prompt suppresses hacking on it, and short continuations trained on one difficulty
+band at a time (\cref{sec:results}).
+\item A four-seed comparison of closing the loophole on \rare{} prompts against closing it anywhere, with every run
+reported, showing that the targeted closure also preserves honest accuracy (\cref{sec:design,sec:results}).
+\item A simulator in which advantage concentration alone locates where hacking takes hold, and \NUM{o4.ntraces} public
+o4-mini traces showing that exploit propensity is itself concentrated on hard instances (\cref{sec:signal}).
+\end{itemize}

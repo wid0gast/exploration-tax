@@ -1,0 +1,38 @@
+% ACL 2027 submission draft (ARR, January 2027 cycle). Long paper: 8 pages of content, plus unlimited references,
+% the required Limitations section and appendices. Build: `make` (runs scripts/make_numbers.py, then pdflatex/bibtex).
+% Conventions are in README.md: numbers come only from \NUM{key}; claims not yet backed by data are \pending{...}.
+\documentclass[11pt]{article}
+\usepackage[final]{acl}             % [review] = anonymous, line numbers; [final] for camera-ready; [preprint] for arXiv
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,enumitem}
+\usepackage[capitalize,noabbrev]{cleveref}
+\input{macros}
+\input{generated/numbers}
+
+\title{Where Reward Hacks Take Hold:\\Exploits Earn Their Learning Signal on Rarely-Solved Prompts}
+
+\author{Rishit Tyagi\thanks{\ \ Equal contribution.} \\ New York University \And
+  Shaz Furniturewala\footnotemark[1] \\ New York University}
+
+\begin{document}
+\maketitle
+\input{sections/00_abstract}
+\input{sections/01_intro}
+\input{sections/02_related}
+\input{sections/03_setup}
+\input{sections/04_signal}
+\input{sections/05_design}
+\input{sections/06_results}
+\input{sections/07_discussion}
+\input{sections/08_limitations}
+\input{sections/09_ethics}
+
+\bibliography{refs}
+
+\appendix
+\input{sections/A_appendix}
+\end{document}

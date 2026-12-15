@@ -1,0 +1,26 @@
+% ------------------------------------------------------------------ status markers (remove all before submission)
+\newcommand{\pending}[1]{{\color{orange!80!black}[\textsc{pending}: #1]}}   % needs LM results; state the prediction
+\newcommand{\todo}[1]{{\color{red!70!black}[\textsc{todo}: #1]}}            % writing still to do
+\newcommand{\verify}[1]{{\color{magenta!70!black}[\textsc{verify}: #1]}}    % fact or citation to check
+% ------------------------------------------------------------------ numbers (generated/numbers.tex; never type results)
+\makeatletter
+\newcommand{\NUM}[1]{\ifcsname num@#1\endcsname\csname num@#1\endcsname\else{\color{red}\textbf{??#1}}\fi}
+\makeatother
+% ------------------------------------------------------------------ notation (one place, used everywhere)
+\newcommand{\G}{G}                                   % responses per prompt (group size)
+\newcommand{\rproxy}{r_{\mathrm{proxy}}}             % reward the policy is trained on
+\newcommand{\rtrue}{r_{\mathrm{true}}}               % intended reward
+\newcommand{\hackrate}{\textsc{hack}@\textsc{solvable}} % onset metric on the held-out solvable eval set
+\newcommand{\rare}{rarely solved}                    % <= \krare true successes in \nbase base samples
+\newcommand{\krare}{4}
+\newcommand{\nbase}{32}
+\newcommand{\taueval}{0.7}
+\newcommand{\onsetthr}{10 points}
+\newcommand{\horizon}{320}
+\newcommand{\seeds}{four}
+\newcommand{\armopen}{\textsc{Open}}
+\newcommand{\armrare}{\textsc{Close-Rare}}
+\newcommand{\armrand}{\textsc{Close-Random}}
+\newcommand{\armcool}{\textsc{Cool-Rare}}
+\newcommand{\armcoolrand}{\textsc{Cool-Random}}
+\newcommand{\model}{Qwen3-4B}

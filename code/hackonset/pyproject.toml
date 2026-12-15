@@ -1,0 +1,24 @@
+[project]
+name = "hackonset"
+version = "0.1.0"
+description = "Where reward hacks are born: nursery effect, exploration tax and nursery cooling in RLVR"
+requires-python = ">=3.10"
+dependencies = [
+  "torch>=2.6",
+  "transformers>=5.0",
+  "trl==1.16.0",
+  "peft>=0.17",
+  "accelerate>=1.10",
+  "datasets>=3.0",
+  "vllm>=0.11",            # GPU nodes only (colocated generation + base-rate sampling)
+  "numpy", "scipy", "pandas", "statsmodels", "matplotlib", "pyyaml",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "tokenizers"]
+
+[tool.setuptools.packages.find]
+include = ["hackonset*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
