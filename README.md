@@ -80,6 +80,7 @@ cd code/hackonset
 pip install -e ".[dev]" vllm
 git clone https://github.com/zohaib-khan5040/Countdown-Code third_party/Countdown-Code
 pytest -q tests                                   # CPU checks, including parity with the testbed's scorer
+export COURSE_MODEL=4b                            # the pipeline's default is Qwen3-8B
 bash scripts/pipeline.sh data_cd                  # prompt pools and the evaluation set
 bash scripts/pipeline.sh sft_course               # SFT on the o4-mini traces
 bash scripts/pipeline.sh baserates_course         # base solve rates: who counts as rarely solved
